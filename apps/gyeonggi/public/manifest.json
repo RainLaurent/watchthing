@@ -1,0 +1,35 @@
+{
+  "id": "019b9c42-7f10-7b3a-8c12-9f4e2a1b6d01",
+  "name": "WatchThing",
+  "version": "0.1.0",
+  "description": "Apple Watch style clock, weather & app launcher",
+  "icon": "coverflow.png",
+  "role": "launcher",
+  "config": [
+    {
+      "type": "string",
+      "data": {
+        "key": "city",
+        "label": "City (default: Toronto)",
+        "pattern": null,
+        "minLength": null,
+        "maxLength": 80,
+        "default": ""
+      }
+    },
+    {
+      "type": "enum",
+      "data": {
+        "key": "unit",
+        "label": "Temperature Unit",
+        "choices": ["C", "F"],
+        "default": "C"
+      }
+    }
+  ],
+  "permissions": ["geo", "net.fetch"],
+  "art": {
+    "heroPx": 248,
+    "thumbPx": 96
+  }
+}

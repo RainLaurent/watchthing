@@ -1,0 +1,8 @@
+{
+  "author": "RainLaurent",
+  "homepage": "https://github.com/RainLaurent/watchthing",
+  "source": "https://github.com/RainLaurent/watchthing",
+  "icon": "https://raw.githubusercontent.com/RainLaurent/watchthing/main/apps/gyeonggi/public/coverflow.png",
+  "screenshots": [],
+  "min_libbridgething_version": "0.12.1"
+}

@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url("./fonts/Inter-Variable.ttf") format("truetype-variations");
+}
+
+@theme {
+  --color-off-white: #f2f4f6;
+  --color-bg: #08090a;
+  --color-screen: #08090a;
+  --color-panel: #101214;
+  --color-panel-hi: #171a1e;
+  --color-line: #23272c;
+  --color-line-strong: #363c44;
+  --color-fg: #f2f4f6;
+  --color-muted: #8b929a;
+
+  /* Strict 4-color Teenage Engineering / Braun functional palette */
+  --color-te-orange: #ff5500;
+  --color-te-blue: #00a3ff;
+  --color-te-amber: #ffb800;
+  --color-te-green: #00d26a;
+
+  --color-accent: #ff5500;
+  --color-ok: #00d26a;
+  --color-err: #ff3b30;
+  --color-warn: #ffb800;
+  --color-experimental: #ff5500;
+
+  --color-rule: color-mix(in srgb, var(--color-fg) 10%, transparent);
+  --color-rule-strong: color-mix(in srgb, var(--color-fg) 16%, transparent);
+  --color-edge: color-mix(in srgb, var(--color-fg) 26%, transparent);
+  --color-dim: color-mix(in srgb, var(--color-fg) 36%, transparent);
+  --color-soft: color-mix(in srgb, var(--color-fg) 56%, transparent);
+  --color-near: color-mix(in srgb, var(--color-fg) 84%, transparent);
+  --color-neutral-soft: #121518;
+
+  --text-eyebrow: 0.6875rem;
+  --text-hint: 0.75rem;
+  --text-body: 0.875rem;
+  --text-row: 0.9375rem;
+  --text-row-lg: 1.0625rem;
+  --text-title: 1.25rem;
+  --text-hero: 1.375rem;
+  --text-screen-title: 2.125rem;
+
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --tracking-wordmark: -0.03em;
+  --tracking-display: -0.02em;
+  --tracking-tight-1: -0.01em;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    @apply bg-bg text-off-white font-body antialiased scheme-only-dark;
+    width: 800px;
+    height: 480px;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+
+/* ================================================================
+   GPU-Accelerated WatchOS & Ambient Animations (transform/opacity)
+   ================================================================ */
+
+@keyframes snap-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes te-popup {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -44%) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes watch-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes watch-stack-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes watch-face-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes digit-roll-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 38%, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes orb-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-36px, 24px, 0) scale(1.12);
+  }
+}
+
+@keyframes orb-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(42px, -28px, 0) scale(1.15);
+  }
+}
+
+@keyframes cloud-drift {
+  0% {
+    transform: translate3d(-160px, 0, 0);
+  }
+  100% {
+    transform: translate3d(960px, 0, 0);
+  }
+}
+
+@keyframes rain-fall {
+  0% {
+    transform: translate3d(24px, -90px, 0) rotate(14deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(-50px, 540px, 0) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -30px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(22px, 240px, 0);
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-16px, 510px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes sun-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes icon-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes today-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes curve-draw {
+  from {
+    stroke-dashoffset: 900;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes storm-flash {
+  0%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 0.22;
+  }
+  96% {
+    opacity: 0.04;
+  }
+  97.5% {
+    opacity: 0.16;
+  }
+}
+
+.player-rise {
+  animation: snap-in 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.te-popup {
+  animation: te-popup 140ms cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+}
+
+.watch-face-enter {
+  animation: watch-face-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.watch-apps-enter {
+  animation: watch-zoom-in 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.watch-stack-enter {
+  animation: watch-stack-up 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.digit-roll {
+  display: inline-block;
+  animation: digit-roll-in 320ms cubic-bezier(0.22, 1.15, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.today-glow {
+  box-shadow: 0 0 14px rgba(255, 69, 58, 0.6);
+}
+
+.today-glow-ring {
+  animation: today-pulse 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.icon-sun-spin {
+  animation: sun-spin 22s linear infinite;
+  will-change: transform;
+}
+
+.icon-float {
+  animation: icon-float 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.curve-animate {
+  stroke-dasharray: 900;
+  animation: curve-draw 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* CrossFade utility kept for NowPlaying */
+.cross-fade {
+  display: grid;
+  height: 100%;
+  grid-template-rows: 100%;
+  grid-template-columns: 100%;
+  isolation: isolate;
+}
+
+.cross-fade-layer {
+  grid-area: 1 / 1;
+}
+
+.cross-fade-out {
+  opacity: 0;
+  z-index: -1;
+}
+
+.cross-fade-in {
+  opacity: 1;
+}
