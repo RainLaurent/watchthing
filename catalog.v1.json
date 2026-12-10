@@ -1,0 +1,46 @@
+{
+  "$schema": "https://apps.bridgething.com/schemas/catalog/v1.json",
+  "schema": "catalog.v1",
+  "updated_at": "2026-12-10T00:47:56.956Z",
+  "repo": {
+    "name": "watchthing",
+    "description": "Apple Watch & TE/Braun style BridgeThing launcher for Spotify Car Thing",
+    "homepage": "https://github.com/RainLaurent/watchthing",
+    "icon": null
+  },
+  "apps": [
+    {
+      "id": "019b9c42-7f10-7b3a-8c12-9f4e2a1b6d01",
+      "name": "WatchThing",
+      "description": "Apple Watch style clock, weather & app launcher",
+      "author": "RainLaurent",
+      "icon": "https://raw.githubusercontent.com/RainLaurent/watchthing/main/apps/gyeonggi/public/coverflow.png",
+      "screenshots": [
+        "https://rainlaurent.github.io/watchthing/screenshots/019b9c42-7f10-7b3a-8c12-9f4e2a1b6d01/01-flow.png",
+        "https://rainlaurent.github.io/watchthing/screenshots/019b9c42-7f10-7b3a-8c12-9f4e2a1b6d01/02-grid.png",
+        "https://rainlaurent.github.io/watchthing/screenshots/019b9c42-7f10-7b3a-8c12-9f4e2a1b6d01/03-now-playing.png"
+      ],
+      "homepage": "https://github.com/RainLaurent/watchthing",
+      "source": "https://github.com/RainLaurent/watchthing",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "released_at": "2026-12-10T00:47:56.953Z",
+          "download": {
+            "url": "https://rainlaurent.github.io/watchthing/r/019b9c42-7f10-7b3a-8c12-9f4e2a1b6d01/0.1.0.zip",
+            "size": 674427,
+            "sha256": "1d592f3cfdeb4654f1f694e767800ad4474d9e162170554d08f11bb2f878539e"
+          },
+          "permissions": [
+            "geo",
+            "net.fetch"
+          ],
+          "role": "launcher",
+          "min_libbridgething_version": "0.12.1",
+          "changelog": "First release."
+        }
+      ]
+    }
+  ],
+  "recommended_sources": []
+}
