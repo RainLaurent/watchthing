@@ -3,6 +3,13 @@
   "homepage": "https://github.com/RainLaurent/watchthing",
   "source": "https://github.com/RainLaurent/watchthing",
   "icon": "https://raw.githubusercontent.com/RainLaurent/watchthing/main/apps/gyeonggi/public/coverflow.png",
-  "screenshots": [],
+  "screenshots": [
+    "https://raw.githubusercontent.com/RainLaurent/watchthing/main/apps/gyeonggi/screenshots/01-apple-watch-face.png",
+    "https://raw.githubusercontent.com/RainLaurent/watchthing/main/apps/gyeonggi/screenshots/02-smart-stack-curve.png",
+    "https://raw.githubusercontent.com/RainLaurent/watchthing/main/apps/gyeonggi/screenshots/03-apple-honeycomb-apps.png",
+    "https://raw.githubusercontent.com/RainLaurent/watchthing/main/apps/gyeonggi/screenshots/04-now-playing-lyrics.png",
+    "https://raw.githubusercontent.com/RainLaurent/watchthing/main/apps/gyeonggi/screenshots/05-te-braun-face.png",
+    "https://raw.githubusercontent.com/RainLaurent/watchthing/main/apps/gyeonggi/screenshots/06-te-braun-apps.png"
+  ],
   "min_libbridgething_version": "0.12.1"
 }
