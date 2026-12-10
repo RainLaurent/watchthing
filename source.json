@@ -1,0 +1,8 @@
+{
+  "name": "watchthing",
+  "description": "Apple Watch & TE/Braun style BridgeThing launcher for Spotify Car Thing",
+  "homepage": "https://github.com/RainLaurent/watchthing",
+  "icon": null,
+  "base_url": "https://rainlaurent.github.io/watchthing",
+  "recommended_sources": []
+}
